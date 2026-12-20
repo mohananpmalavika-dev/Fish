@@ -16,8 +16,10 @@ A complete, zero-cost fish stall management & WhatsApp ordering software with **
    - Customers share their **WhatsApp Location 📍** pin → Bot confirms the order and saves the Google Maps link in your dashboard!
 
 3. **Mobile Customer Web Order Link (`http://localhost:3000/order`)**
-   - 100% ban-safe alternative/companion to the bot.
-   - Customers select fish, weight (`250g`, `500g`, `1kg`, etc.), cut type (`Cleaned`, `Curry Cut`, `Fry Cut`, `Whole`), tap **📍 Share My Current Location** (GPS), and tap **Place Order & Send on WhatsApp** — which sends a formatted order + Google Maps link directly to your WhatsApp!
+   - Customers choose fish, weight or a rupee budget, and their preferred cut. They can open a WhatsApp draft for a single fish or their entire basket, without filling in a form or sharing GPS first.
+   - Customers must tap **Send** in WhatsApp; the shop confirms availability, final weight, price and delivery in chat. Opening a draft does not create a website order.
+   - An optional **Prefer to book here?** form saves a website order with an address or GPS pin and cash-on-delivery or configured UPI payment.
+   - Set the shop's real WhatsApp number in **Admin → Settings** before sharing the site. The initial number is a demo value.
 
 4. **Daily Price List & Broadcast Generator**
    - Generates a formatted WhatsApp message in Bilingual (`En + മല`), Malayalam, Manglish, or English.
