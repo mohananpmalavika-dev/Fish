@@ -76,8 +76,8 @@ function applyLanguageTexts() {
   document.getElementById('submitOrderBtn').textContent = t.submitBtn;
   document.documentElement.lang = orderState.lang === 'ml' ? 'ml' : 'en';
   const labels = {
-    bilingual: ['Order on WhatsApp', 'Send basket on WhatsApp', 'Book this on WhatsApp', 'Add to basket'],
-    en: ['Order on WhatsApp', 'Send basket on WhatsApp', 'Book this on WhatsApp', 'Add to basket'],
+    bilingual: ['WhatsApp order', 'Send basket on WhatsApp', 'Book this on WhatsApp', 'Add to basket'],
+    en: ['WhatsApp order', 'Send basket on WhatsApp', 'Book this on WhatsApp', 'Add to basket'],
     ml: ['WhatsApp വഴി ഓർഡർ', 'ബാസ്കറ്റ് WhatsApp-ൽ അയക്കുക', 'WhatsApp വഴി ബുക്ക് ചെയ്യുക', 'ബാസ്കറ്റിൽ ചേർക്കുക'],
     manglish: ['WhatsApp-il order cheyyam', 'Basket WhatsApp-il ayakkam', 'WhatsApp-il book cheyyam', 'Basket-il cherkkam']
   }[orderState.lang];
@@ -182,7 +182,8 @@ function renderFishCards() {
               <span>${escapeHtml(qtyLabel)}</span>
               <button type="button" aria-label="Increase ${escapeHtml(f.name_en)}" onclick="stepFishQty(${f.id}, 0.5)">+</button>
             </div>`
-          : `<button type="button" class="btn-add" onclick="openQuickFishModal(${f.id})">${orderState.lang === 'ml' ? 'തിരഞ്ഞെടുക്കുക' : 'Choose +'}</button>`;
+          : `<button type="button" class="btn-add" onclick="openQuickFishModal(${f.id})">${orderState.lang === 'ml' ? 'വാങ്ങാം' : 'Order now'}</button>`;
+      const useLabel = { curry: 'For your home-cooked curry', fry: 'For frying at home', shellfish: 'Fresh seafood for home cooking', premium: 'Whole or cut to your liking' }[f.category] || 'Fresh fish for home cooking';
 
       return `
       <article id="fish-card-${escapeHtml(f.code)}" class="catch-card ${sel.qty_kg > 0 ? 'in-cart' : ''} ${
@@ -196,6 +197,7 @@ function renderFishCards() {
         <div class="catch-body">
           <h4 class="catch-name">${orderState.lang === 'bilingual' ? `${escapeHtml(f.name_manglish || f.name_en)}<span class="catch-name-ml" lang="ml">${escapeHtml(f.name_ml)}</span>` : escapeHtml(getFishLabel(f))}</h4>
           <div class="catch-sub">${orderState.lang === 'bilingual' ? `${escapeHtml(f.name_en)} · ` : ''}${cleanNote}</div>
+          <p class="catch-use"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14l-2 7H7Zm-2 9h18M9 3v4m6-4v4"/></svg>${escapeHtml(useLabel)}</p>
 
           <div class="catch-meta-row">
             <button type="button" class="customize-link" onclick="openQuickFishModal(${f.id})">${orderState.lang === 'ml' ? 'അളവും കട്ടും' : 'Choose weight & cut'}</button>
@@ -992,6 +994,11 @@ async function initOrderPage() {
   if (!settingsRes.ok || !fishRes.ok) throw new Error('Could not load the catch');
   orderState.settings = await settingsRes.json();
   orderState.fish = await fishRes.json();
+  const rates = orderState.fish.map(f => Number(f.price_per_kg)).filter(p => Number.isFinite(p) && p > 0);
+  if (rates.length) {
+    document.getElementById('heroFromPrice').textContent = `Fresh picks from ₹${Math.min(...rates)}/kg`;
+    document.getElementById('heroFromPrice').classList.remove('hidden');
+  }
 
   // Pre-fill checkout fields from localStorage for repeat speed
   if (localStorage.getItem('fc_cust_name')) document.getElementById('custName').value = localStorage.getItem('fc_cust_name');

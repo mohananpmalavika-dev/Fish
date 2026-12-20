@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FreshCatch Harbour — Kerala Coastal Seafood</title>
   <meta name="description" content="Choose your fresh Kerala fish, pick your cut, and order easily on WhatsApp. FreshCatch Harbour — fresh seafood, made simple." />
-  <meta name="theme-color" content="#102e35" />
+  <meta name="theme-color" content="#7c2030" />
   <link rel="icon" type="image/jpeg" href="/images/logo.jpg?v=3" />
   <link rel="stylesheet" href="/storefront.css?v=10" />
+  <link rel="stylesheet" href="/market.css?v=12" />
 </head>
 <body>
   <a class="skip-link" href="#catchCatalog">Skip to today's fish</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="wa-icon" viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 21l1.7-4.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8 7.5c0 4.4 4.1 8 7.6 8l1-2.2-2.4-1.2-1 1.1a8.2 8.2 0 0 1-3.1-3.1l1-1L10 6.8Z"/></symbol></svg>
   <div class="announce-bar">
-    Fresh catch. Local flavour. <span>മലയാളത്തിൽ WhatsApp വഴി ഓർഡർ ചെയ്യാം.</span>
+    A little closer to the sea. A lot closer to home. <span>മലയാളത്തിൽ WhatsApp വഴി ഓർഡർ ചെയ്യാം.</span>
   </div>
 
   <header class="nav-bar">
@@ -28,7 +29,7 @@
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation"><a href="#catchCatalog">Today's catch</a><a href="#howItWorks">How to order</a></nav>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#catchCatalog">Shop seafood</a><a href="#freshcatchWay">Our way</a><a href="#howItWorks">How to order</a></nav>
 
       <div class="nav-actions">
         <select class="lang-select" id="langSelect" aria-label="Language">
@@ -57,40 +58,41 @@
       <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="eyebrow-line"></span>
-          <span>FROM THE HARBOUR. FOR YOUR HOME.</span>
+          <span>FRESH SEAFOOD. CUT TO YOUR CHOICE.</span>
         </div>
         <h2 id="heroHeadline">
-          Fresh from the sea.<br /><span>Made for your<br class="desktop-break" /> next meal.</span>
+          Fresh fish.<br /><span>Cleaned &amp;<br class="desktop-break" /> delivered.</span>
         </h2>
-        <p class="hero-description">Your favourite Kerala fish. Cleaned the way you like.<br />A simple WhatsApp message is all it takes.</p>
-        <p class="hero-malayalam" lang="ml">നല്ല ഫ്രഷ് മീൻ. ഇനി വീട്ടിലേക്ക്.</p>
+        <p class="hero-malayalam" lang="ml">ഫ്രഷ് മീൻ. വൃത്തിയാക്കി വീട്ടിലേക്ക്.</p>
+        <p class="hero-description"><span class="hero-desktop-copy">Fresh whole fish, prawns and your favourite cuts. <br />Choose your weight. We'll clean it the way you like.</span><span class="hero-mobile-copy">Whole fish or cleaned cuts.<br />Pick your fish. Book on WhatsApp.</span></p>
         <div class="hero-actions">
+          <a href="#catchCatalog" class="btn-shop" id="heroShopBtn"><span class="hero-desktop-copy">Shop today's catch</span><span class="hero-mobile-copy">Shop fresh fish</span></a>
           <a href="#catchCatalog" id="heroWaBtn" target="_blank" rel="noopener" class="btn-wa" data-whatsapp>
             <svg class="icon" aria-hidden="true"><use href="#wa-icon" /></svg>
             Order on WhatsApp
           </a>
-          <a href="#catchCatalog" class="hero-browse" id="heroShopBtn">Explore today's catch</a>
         </div>
-        <div class="hero-footnote"><span>Text or send a voice message</span><span>മലയാളം / English</span></div>
+        <div class="hero-footnote"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>No sign-up. Just good seafood.</span><span class="hero-from hidden" id="heroFromPrice"></span></div>
       </div>
       <div class="hero-media">
-        <img src="/images/hero-catch.jpg" alt="Kerala fish, prawns and fresh cuts arranged on ice with curry leaves" fetchpriority="high" width="1344" height="756" />
-        <div class="hero-photo-note"><span>THE FRESHCATCH WAY</span><strong>Good fish.<br />Great meals.</strong><span>Selected fresh. Cut for you.</span></div>
+        <img src="/images/hero-catch.jpg" alt="Fresh raw whole fish, kingfish slices and prawns arranged on ice" fetchpriority="high" width="1344" height="756" />
+        <div class="hero-roundel" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="roundel-path" d="M60,60m-43,0a43,43 0 1,1 86,0a43,43 0 1,1-86,0"/></defs><text><textPath href="#roundel-path" textLength="265">FRESH FISH · CLEANED TO ORDER · </textPath></text><path d="M36 60c14-22 35-22 45 0-10 22-31 22-45 0Zm45 0 13-12v24Z"/><circle cx="46" cy="57" r="2"/></svg></div>
+        <div class="hero-photo-note"><span>YOUR FISH. YOUR PREFERRED CUT.</span><strong>Fresh, right down to the cut.</strong><span>Whole fish · Fresh prawns · Cleaned cuts</span></div>
       </div>
     </section>
   </div>
 
   <section class="order-steps" id="howItWorks" aria-label="How to order">
-    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-7 12-7 15 0-3 7-11 7-15 0Z"/><path d="m18 12 4-4v8Z"/><circle cx="7.5" cy="11" r=".7"/></svg><div><strong>Pick your fish</strong><span>Choose by weight or budget</span></div></div>
-    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon" /></svg><div><strong>Book on WhatsApp</strong><span>Send your basket or just say hello</span></div></div>
-    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><div><strong>We'll take it from here</strong><span>Confirm your cut &amp; delivery in chat</span></div></div>
+    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-7 12-7 15 0-3 7-11 7-15 0Z"/><path d="m18 12 4-4v8Z"/><circle cx="7.5" cy="11" r=".7"/></svg><div><strong>Pick your catch</strong><span>Choose by weight or budget</span></div></div>
+    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon" /></svg><div><strong>Chat &amp; confirm</strong><span>Book in Malayalam or English</span></div></div>
+    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><div><strong>Enjoy at home</strong><span>Confirm delivery with us in chat</span></div></div>
   </section>
 
   <!-- CATCH CATALOG -->
   <section class="section" id="catchCatalog">
     <div class="catalog-toolbar">
       <div class="catalog-heading">
-        <span class="section-kicker">THE DAILY SELECTION</span>
+        <span class="section-kicker">FRESH FISH &amp; SEAFOOD · CHOOSE YOUR CUT</span>
         <h3 id="catalogTitle">Today’s Fresh Catch</h3>
         <p id="catalogSub">Updated daily from the harbour · <span id="liveCountBadge">Loading...</span></p>
       </div>
@@ -101,20 +103,25 @@
       </div>
     </div>
       <div class="filter-pills" role="group" aria-label="Filter fish">
-        <button class="cat-chip active" data-cat="all" aria-pressed="true">All catch</button>
-        <button class="cat-chip" data-cat="curry">Curry Cuts</button>
-        <button class="cat-chip" data-cat="fry">Fry Specials</button>
-        <button class="cat-chip" data-cat="shellfish">Prawns &amp; Squid</button>
-        <button class="cat-chip" data-cat="premium">Premium</button>
+        <button class="cat-chip active" data-cat="all" aria-pressed="true"><img src="/images/hero-catch.jpg" alt="" loading="lazy" /><span>All catch<small>Find your favourite</small></span></button>
+        <button class="cat-chip" data-cat="curry" aria-pressed="false"><img src="/images/fish/ayila.jpg" alt="" loading="lazy" /><span>For curry<small>Fresh fish for curry cuts</small></span></button>
+        <button class="cat-chip" data-cat="fry" aria-pressed="false"><img src="/images/fish/mathi.jpg" alt="" loading="lazy" /><span>For frying<small>Fresh fish for fry cuts</small></span></button>
+        <button class="cat-chip" data-cat="shellfish" aria-pressed="false"><img src="/images/fish/chemmeen.jpg" alt="" loading="lazy" /><span>Prawns &amp; more<small>A little something special</small></span></button>
+        <button class="cat-chip" data-cat="premium" aria-pressed="false"><img src="/images/fish/neymeen.jpg" alt="" loading="lazy" /><span>Premium picks<small>Whole or cut your way</small></span></button>
       </div>
     <div id="fishGrid" class="fish-grid" aria-busy="true"><div class="catalog-loading">Getting today's catch ready…</div></div>
     <div class="catalog-more"><button type="button" class="btn-secondary hidden" id="showMoreFishBtn">View all fish</button></div>
     <div class="catalog-help"><div><strong>Not sure what to choose?</strong><p>Tell us what you're cooking. We'll help you pick.</p></div><button type="button" class="btn-secondary" id="heroAiBtn">Ask for a recommendation</button></div>
   </section>
 
+  <section class="prep-story section" id="freshcatchWay">
+    <div class="prep-image"><img src="/images/fish/neymeen.jpg" alt="Raw kingfish slices on ice, ready for home cooking" loading="lazy" /><span>FRESH FISH. CLEANED &amp; CUT TO ORDER.</span></div>
+    <div class="prep-copy"><span class="section-kicker">WHOLE FISH OR CLEANED CUTS</span><h2>You choose the fish.<br /><em>We clean &amp; cut it.</em></h2><p>Choose fresh fish whole, cleaned, or cut for curry or frying. Pick a weight or budget, then tell us how you'd like it prepared for cooking at home.</p><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Choose your weight or your budget</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>See the cleaning charge before you order</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Confirm your order with us on WhatsApp</li></ul><a href="#catchCatalog" class="btn-shop">Choose my fresh fish</a></div>
+  </section>
+
   <!-- CHECKOUT & PAYMENT QR -->
   <section class="section" id="checkoutSection">
-    <div class="basket-heading"><span class="section-kicker">READY WHEN YOU ARE</span><h2>Your catch. Almost home.</h2><p>Send your basket on WhatsApp. We'll confirm availability, the final price and delivery with you.</p></div>
+    <div class="basket-heading"><span class="section-kicker">YOUR FRESH FISH ORDER</span><h2>Your catch, ready to book.</h2><p>Send your basket on WhatsApp. We'll confirm availability, the final price and delivery with you.</p></div>
     <div class="checkout-shell" id="checkoutCard">
       <details class="website-checkout" id="websiteCheckout">
         <summary>Prefer to book here?<span>Enter delivery details &amp; choose payment</span></summary>
@@ -242,7 +249,7 @@
   </section>
 
   <section class="whatsapp-banner section">
-    <div><span class="section-kicker">A LITTLE HELP, A BETTER MEAL.</span><h2>Good fish is just<br />a message away.</h2><p>Want today's rates? A particular cut? Send a message or a voice note in Malayalam or English.</p></div>
+    <div><span class="section-kicker">FRESH FISH. A SIMPLE WHATSAPP ORDER.</span><h2>Your favourite fish.<br /><em>Cut the way you like.</em></h2><p>Ask for today's catch, your favourite cut or a little help choosing. Text or send a voice note. മലയാളത്തിലും പറയാം.</p></div>
     <a href="#catchCatalog" class="btn-wa" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa-icon" /></svg>Let's talk on WhatsApp</a>
   </section>
   </main>
@@ -381,6 +388,6 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script src="/order.js?v=10"></script>
+  <script src="/order.js?v=11"></script>
 </body>
 </html>
