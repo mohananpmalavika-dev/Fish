@@ -1,0 +1,17 @@
+{
+  "name": "freshcatch-fish-stall",
+  "version": "1.0.0",
+  "description": "Free Fish Stall Management & Bilingual WhatsApp Order Bot (English + Malayalam + Manglish)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/test.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@whiskeysockets/baileys": "^6.7.16",
+    "express": "^4.21.2",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  }
+}

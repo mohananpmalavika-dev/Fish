@@ -1,0 +1,14 @@
+services:
+  fish-stall:
+    build: .
+    container_name: freshcatch-fish-stall
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3014:3000"
+      - "172.17.0.1:3014:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - FISH_DATA_DIR=/app/data

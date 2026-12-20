@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCatch Harbour — Kerala Coastal Seafood</title>
+  <meta name="description" content="Choose your fresh Kerala fish, pick your cut, and order easily on WhatsApp. FreshCatch Harbour — fresh seafood, made simple." />
+  <meta name="theme-color" content="#102e35" />
+  <link rel="icon" type="image/jpeg" href="/images/logo.jpg?v=3" />
+  <link rel="stylesheet" href="/storefront.css?v=10" />
+</head>
+<body>
+  <a class="skip-link" href="#catchCatalog">Skip to today's fish</a>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="wa-icon" viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 21l1.7-4.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8 7.5c0 4.4 4.1 8 7.6 8l1-2.2-2.4-1.2-1 1.1a8.2 8.2 0 0 1-3.1-3.1l1-1L10 6.8Z"/></symbol></svg>
+  <div class="announce-bar">
+    Fresh catch. Local flavour. <span>മലയാളത്തിൽ WhatsApp വഴി ഓർഡർ ചെയ്യാം.</span>
+  </div>
+
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <a href="/" class="brand-lockup">
+        <div class="brand-badge">
+          <img src="/images/logo.jpg?v=3" alt="FreshCatch Logo" class="brand-logo" />
+        </div>
+        <div>
+          <h1 class="brand-title" id="orderStallName">FreshCatch Harbour</h1>
+          <p class="brand-sub" id="orderStallSub">ഫ്രഷ് ക്യാച്ച് ഹാർബർ · Daily Harbour Rates</p>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation"><a href="#catchCatalog">Today's catch</a><a href="#howItWorks">How to order</a></nav>
+
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect" aria-label="Language">
+          <option value="bilingual">En + മല</option>
+          <option value="ml">മലയാളം</option>
+          <option value="manglish">Manglish</option>
+          <option value="en">English</option>
+        </select>
+
+        <button type="button" class="btn-nav-ghost" id="navOpenChatBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          <span>Help</span>
+        </button>
+
+        <a href="#checkoutSection" class="btn-nav-cart" id="navCartBtn" aria-label="View basket">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="cart-pill-count" id="navCartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <div class="hero-wrap">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>FROM THE HARBOUR. FOR YOUR HOME.</span>
+        </div>
+        <h2 id="heroHeadline">
+          Fresh from the sea.<br /><span>Made for your<br class="desktop-break" /> next meal.</span>
+        </h2>
+        <p class="hero-description">Your favourite Kerala fish. Cleaned the way you like.<br />A simple WhatsApp message is all it takes.</p>
+        <p class="hero-malayalam" lang="ml">നല്ല ഫ്രഷ് മീൻ. ഇനി വീട്ടിലേക്ക്.</p>
+        <div class="hero-actions">
+          <a href="#catchCatalog" id="heroWaBtn" target="_blank" rel="noopener" class="btn-wa" data-whatsapp>
+            <svg class="icon" aria-hidden="true"><use href="#wa-icon" /></svg>
+            Order on WhatsApp
+          </a>
+          <a href="#catchCatalog" class="hero-browse" id="heroShopBtn">Explore today's catch</a>
+        </div>
+        <div class="hero-footnote"><span>Text or send a voice message</span><span>മലയാളം / English</span></div>
+      </div>
+      <div class="hero-media">
+        <img src="/images/hero-catch.jpg" alt="Kerala fish, prawns and fresh cuts arranged on ice with curry leaves" fetchpriority="high" width="1344" height="756" />
+        <div class="hero-photo-note"><span>THE FRESHCATCH WAY</span><strong>Good fish.<br />Great meals.</strong><span>Selected fresh. Cut for you.</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="order-steps" id="howItWorks" aria-label="How to order">
+    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-7 12-7 15 0-3 7-11 7-15 0Z"/><path d="m18 12 4-4v8Z"/><circle cx="7.5" cy="11" r=".7"/></svg><div><strong>Pick your fish</strong><span>Choose by weight or budget</span></div></div>
+    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon" /></svg><div><strong>Book on WhatsApp</strong><span>Send your basket or just say hello</span></div></div>
+    <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg><div><strong>We'll take it from here</strong><span>Confirm your cut &amp; delivery in chat</span></div></div>
+  </section>
+
+  <!-- CATCH CATALOG -->
+  <section class="section" id="catchCatalog">
+    <div class="catalog-toolbar">
+      <div class="catalog-heading">
+        <span class="section-kicker">THE DAILY SELECTION</span>
+        <h3 id="catalogTitle">Today’s Fresh Catch</h3>
+        <p id="catalogSub">Updated daily from the harbour · <span id="liveCountBadge">Loading...</span></p>
+      </div>
+
+      <div class="nav-search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchFish" aria-label="Search fish in English or Malayalam" placeholder="Search fish · മീൻ തിരയുക" />
+      </div>
+    </div>
+      <div class="filter-pills" role="group" aria-label="Filter fish">
+        <button class="cat-chip active" data-cat="all" aria-pressed="true">All catch</button>
+        <button class="cat-chip" data-cat="curry">Curry Cuts</button>
+        <button class="cat-chip" data-cat="fry">Fry Specials</button>
+        <button class="cat-chip" data-cat="shellfish">Prawns &amp; Squid</button>
+        <button class="cat-chip" data-cat="premium">Premium</button>
+      </div>
+    <div id="fishGrid" class="fish-grid" aria-busy="true"><div class="catalog-loading">Getting today's catch ready…</div></div>
+    <div class="catalog-more"><button type="button" class="btn-secondary hidden" id="showMoreFishBtn">View all fish</button></div>
+    <div class="catalog-help"><div><strong>Not sure what to choose?</strong><p>Tell us what you're cooking. We'll help you pick.</p></div><button type="button" class="btn-secondary" id="heroAiBtn">Ask for a recommendation</button></div>
+  </section>
+
+  <!-- CHECKOUT & PAYMENT QR -->
+  <section class="section" id="checkoutSection">
+    <div class="basket-heading"><span class="section-kicker">READY WHEN YOU ARE</span><h2>Your catch. Almost home.</h2><p>Send your basket on WhatsApp. We'll confirm availability, the final price and delivery with you.</p></div>
+    <div class="checkout-shell" id="checkoutCard">
+      <details class="website-checkout" id="websiteCheckout">
+        <summary>Prefer to book here?<span>Enter delivery details &amp; choose payment</span></summary>
+        <div class="website-form">
+        <h3 style="margin:0 0 4px; font-size:1.35rem; font-weight:800; letter-spacing:-0.02em;" id="checkoutTitle">
+          Delivery &amp; Payment
+        </h3>
+        <p id="checkoutSubtitle" style="margin:0 0 18px; color:var(--muted); font-size:0.86rem;">
+          Enter your address or share your location. No account needed.
+        </p>
+
+        <div class="field-grid">
+          <div>
+            <label for="custName">Your name *</label>
+            <input id="custName" required autocomplete="name" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="custPhone">Mobile number *</label>
+            <input id="custPhone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" />
+          </div>
+        </div>
+
+        <div class="gps-banner">
+          <div>
+            <div style="font-weight:700; color:var(--ink);">Delivery location</div>
+            <div id="gpsStatus" style="font-size:0.78rem; color:var(--muted);">Attach exact location for faster delivery</div>
+          </div>
+          <button type="button" class="btn-secondary" id="getGpsBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Share GPS
+          </button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label for="custAddress">Delivery address (or share location above)</label>
+          <textarea id="custAddress" autocomplete="street-address" rows="2" placeholder="House name, street, nearby landmark..."></textarea>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label>Payment Method</label>
+          <div class="pay-options">
+            <button type="button" class="pay-opt" data-pay="upi_qr" id="payOptUpi" aria-pressed="false">
+              <div style="font-weight:700; font-size:0.88rem; color:var(--ink);">UPI QR Code</div>
+              <div style="font-size:0.74rem; color:var(--muted);">GPay, PhonePe, Paytm</div>
+            </button>
+            <button type="button" class="pay-opt active" data-pay="cod" id="payOptCod" aria-pressed="true">
+              <div style="font-weight:700; font-size:0.88rem; color:var(--ink);">Cash on Delivery</div>
+              <div style="font-size:0.74rem; color:var(--muted);">Pay when order arrives</div>
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label for="custNotes">Anything else? (optional)</label>
+          <input id="custNotes" placeholder="e.g. Thin slices, call on arrival" />
+        </div>
+
+        <div style="margin-top:18px;">
+          <button type="button" class="btn-primary" id="submitOrderBtn" style="width:100%; padding:13px; font-size:0.92rem;">
+            Place delivery order
+          </button>
+        </div>
+        </div>
+      </details>
+
+      <!-- LIVE ORDER SUMMARY -->
+      <div class="summary-box">
+        <div>
+          <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#9ca3af; font-weight:700;">
+            Order Summary
+          </div>
+          <h4 style="margin:6px 0 16px; font-size:1.25rem; font-weight:800;">
+            Your Basket
+          </h4>
+          <div id="cartSummaryList" style="font-size:0.85rem; color:#d1d5db; display:flex; flex-direction:column; gap:10px;">
+            <div>No items added yet. Tap <b>Add</b> on any fish above to begin.</div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid rgba(255,255,255,0.14); padding-top:16px; margin-top:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <span style="color:#d1d5db; font-size:0.88rem;">Estimated Total</span>
+            <span style="font-size:1.65rem; font-weight:800; color:#fff;">₹<span id="summaryTotal">0</span></span>
+          </div>
+          <div style="font-size:0.74rem; color:#9ca3af; margin-top:4px;" id="upiPreviewHint">
+            Includes selected cleaning. Delivery and final weight confirmed in chat.
+          </div>
+          <button type="button" class="btn-wa basket-wa" id="basketWaBtn"><svg class="icon" aria-hidden="true"><use href="#wa-icon" /></svg>Send basket on WhatsApp</button>
+          <p class="basket-note">No forms. No sign-up. Just a conversation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER SUCCESS + DYNAMIC UPI QR CARD -->
+    <div class="checkout-shell hidden" id="successCard">
+      <div>
+        <span style="display:inline-block; background:#dcfce7; color:#166534; padding:4px 11px; border-radius:999px; font-weight:700; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em;">
+          Order received
+        </span>
+        <h3 style="margin:10px 0 8px; font-size:1.5rem; font-weight:800;">
+          Order <span id="doneOrderCode"></span> Received
+        </h3>
+        <pre id="doneSummary" style="white-space:pre-wrap; font-family:inherit; background:var(--canvas); padding:14px; border-radius:10px; border:1px solid var(--border); font-size:0.84rem;"></pre>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <a id="openWaLink" href="#" target="_blank" rel="noopener" class="btn-wa">Send Order on WhatsApp</a>
+          <button type="button" class="btn-secondary" onclick="window.location.reload()">New Order</button>
+        </div>
+      </div>
+
+      <div class="qr-card" id="paymentQrBox">
+        <div style="font-weight:800; font-size:1rem; color:var(--ink);">Scan &amp; Pay via UPI</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">
+          GPay · PhonePe · Paytm · BHIM
+        </div>
+        <img id="orderQrImg" src="" alt="UPI Payment QR" class="hidden" />
+        <div id="orderQrFallback" style="padding:18px; color:var(--muted); font-size:0.84rem;"></div>
+        <div style="margin-top:10px; font-weight:800; font-size:1.1rem;" id="orderQrAmount"></div>
+        <div style="font-size:0.78rem; color:var(--muted);" id="orderUpiIdText"></div>
+        <a id="payUpiAppBtn" href="#" class="btn-upi hidden" style="margin-top:12px; width:100%;">
+          Open UPI App to Pay
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="whatsapp-banner section">
+    <div><span class="section-kicker">A LITTLE HELP, A BETTER MEAL.</span><h2>Good fish is just<br />a message away.</h2><p>Want today's rates? A particular cut? Send a message or a voice note in Malayalam or English.</p></div>
+    <a href="#catchCatalog" class="btn-wa" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#wa-icon" /></svg>Let's talk on WhatsApp</a>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="/images/logo.jpg?v=3" alt="FreshCatch Logo" />
+      <span id="footerStallName">FreshCatch Harbour</span>
+    </div>
+    <div>Kerala seafood. Selected fresh. Cleaned your way.</div>
+    <div id="heroHours">Open daily</div><div id="orderDeliveryNote"></div>
+    <div style="margin-top:8px;">
+      <a href="/admin" class="staff-link">Staff login</a>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM CART BAR -->
+  <div class="bottom-bar hidden" id="stickyBar">
+    <div>
+      <div style="font-size:0.74rem; color:#9ca3af;" id="cartCountLabel">0 items</div>
+      <div style="font-size:1.05rem; font-weight:800;">₹<span id="cartTotalVal">0</span></div>
+    </div>
+    <a href="#checkoutSection" class="btn-primary">
+      View basket
+    </a>
+  </div>
+
+  <a class="whatsapp-fab" data-whatsapp href="#catchCatalog" target="_blank" rel="noopener" aria-label="Order on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#wa-icon" /></svg><span>WhatsApp us</span></a>
+  <button type="button" class="assistant-trigger" id="openChatFab">
+    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Need help choosing? Ask our assistant</span>
+  </button>
+
+  <div class="chat-drawer hidden" id="chatDrawer" role="dialog" aria-label="FreshCatch AI Assistant">
+    <div class="chat-head">
+      <div>
+        <div style="font-weight:700; font-size:0.92rem;">FreshCatch AI Assistant</div>
+        <div style="font-size:0.7rem; color:#9ca3af;">English · മലയാളം · Voice Orders</div>
+      </div>
+      <button type="button" id="closeChatBtn" aria-label="Close assistant" style="background:none; border:none; color:#fff; font-size:1.1rem; cursor:pointer;">✕</button>
+    </div>
+
+    <div class="chat-body" id="chatMessages">
+      <div class="msg-bubble msg-bot">
+        Namaskaram. Ask today’s fish rates, curry/fry recommendations, or type/speak your order (e.g. <b>"1kg ayila curry cut"</b>).
+      </div>
+    </div>
+
+    <div class="chat-quick">
+      <button type="button" class="q-chip" data-q="menu">Rates &amp; Menu</button>
+      <button type="button" class="q-chip" data-q="Best fish for curry?">Curry Picks</button>
+      <button type="button" class="q-chip" data-q="Best fish for fry?">Fry Picks</button>
+      <button type="button" class="q-chip" data-q="Payment UPI undo?">UPI / Pay</button>
+      <button type="button" class="q-chip" id="chatGpsBtn">Share GPS</button>
+    </div>
+
+    <form class="chat-input-row" id="chatForm">
+      <input id="chatInput" aria-label="Message the assistant" placeholder="Type or tap mic to speak..." autocomplete="off" />
+      <button type="button" id="chatVoiceBtn" class="q-chip" title="Voice Order" style="padding:8px 10px;">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      </button>
+      <button type="submit" class="btn-primary" style="padding:8px 14px;">Send</button>
+    </form>
+  </div>
+
+  <!-- QUICK FISH ORDER & CUSTOMIZE MODAL -->
+  <div class="qm-backdrop hidden" id="quickFishModal">
+    <div class="qm-card" role="dialog" aria-modal="true" aria-labelledby="qmName" tabindex="-1">
+      <button type="button" class="qm-close" id="closeQuickModalBtn" aria-label="Close fish options">✕</button>
+      <div class="qm-hero">
+        <img id="qmImg" src="" alt="" />
+        <div class="qm-hero-overlay">
+          <span class="catch-media-badge" id="qmBadge">#1</span>
+        </div>
+      </div>
+      <div class="qm-body">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <h3 id="qmName" style="margin:0; font-size:1.18rem; font-weight:800; color:var(--ink);">Fish Name</h3>
+            <div id="qmSub" style="font-size:0.8rem; color:var(--muted);"></div>
+          </div>
+          <div style="text-align:right;">
+            <div id="qmPrice" style="font-size:1.25rem; font-weight:800; color:var(--ink);">₹0</div>
+            <div style="font-size:0.72rem; color:var(--muted);">per kg</div>
+          </div>
+        </div>
+
+        <div>
+          <label for="qmWeight">How much would you like?</label>
+          <div class="weight-row" id="qmChips">
+            <button type="button" class="w-btn" data-w="0.25">250g</button>
+            <button type="button" class="w-btn" data-w="0.5">500g</button>
+            <button type="button" class="w-btn selected" data-w="1">1kg</button>
+            <button type="button" class="w-btn" data-w="1.5">1.5kg</button>
+            <button type="button" class="w-btn" data-w="2">2kg</button>
+            <button type="button" class="w-btn" data-w="3">3kg</button>
+          </div>
+          <div class="custom-input-row">
+            <div class="custom-box">
+              <label for="qmWeight">Weight (kg)</label>
+              <input id="qmWeight" type="number" step="0.05" min="0.05" value="1" />
+            </div>
+            <div class="custom-box">
+              <label for="qmAmount">Or your budget (₹)</label>
+              <input id="qmAmount" type="number" step="10" min="10" placeholder="e.g. 200" />
+            </div>
+          </div>
+        </div>
+
+        <div id="qmCutWrap">
+          <label for="qmCut">How should we prepare it?</label>
+          <select id="qmCut" class="cut-select">
+            <option value="cleaned">Cleaned</option>
+            <option value="curry_cut">Curry Cut</option>
+            <option value="fry_cut">Fry Cut</option>
+            <option value="whole">Whole (Uncleaned)</option>
+          </select>
+        </div>
+
+        <div class="field-grid hidden">
+          <div>
+            <label>Your Name *</label>
+            <input id="qmCustName" placeholder="Your name" />
+          </div>
+          <div>
+            <label>Phone / WhatsApp *</label>
+            <input id="qmCustPhone" type="tel" placeholder="10-digit mobile" />
+          </div>
+        </div>
+
+        <div class="gps-banner hidden" style="margin-top:0; padding:10px 12px;">
+          <div style="font-size:0.78rem;">
+            <b>Location:</b>
+            <span id="qmGpsStatus" style="color:var(--muted);">Detecting GPS...</span>
+          </div>
+          <button type="button" class="q-chip" id="qmRetryGpsBtn">Refresh GPS</button>
+        </div>
+
+        <div class="hidden">
+          <label>House / Landmark (Optional if GPS shared)</label>
+          <input id="qmCustAddress" placeholder="House name or nearby landmark..." />
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-radius:10px; background:var(--ink); color:#fff; font-weight:700;">
+          <span id="qmSummaryWeight" style="font-size:0.86rem;">1 kg</span>
+          <span style="font-size:1.15rem;">₹<span id="qmTotal">0</span></span>
+        </div>
+
+        <p class="modal-note">Cleaning is included in this estimate. Share your address in WhatsApp when you're ready.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-wa" id="qmOrderWaBtn" style="padding:12px 16px;">
+            Book this on WhatsApp
+          </button>
+          <button type="button" class="btn-primary" id="qmAddBasketBtn" style="padding:12px 16px;">
+            Add to basket
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/order.js?v=10"></script>
+</body>
+</html>

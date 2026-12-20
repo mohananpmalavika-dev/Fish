@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061826"/>
+      <stop offset="100%" stop-color="#0f3447"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="45%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="coralGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="60%" stop-color="#fda4af"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="shrimpGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="crabGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="230" fill="url(#bg)"/>
+  <circle cx="55" cy="185" r="5" fill="#7dd3fc" opacity="0.25"/>
+  <circle cx="80" cy="195" r="8" fill="#e0f2fe" opacity="0.16"/>
+  <circle cx="330" cy="188" r="7" fill="#bae6fd" opacity="0.22"/>
+  <circle cx="355" cy="176" r="4" fill="#e0f2fe" opacity="0.25"/>
+  
+    <g transform="translate(200,115)">
+      <path d="M-105,0 C-60,-36 30,-36 82,0 C30,36 -60,36 -105,0 Z" fill="url(#coralGrad)" stroke="#e2e8f0" stroke-width="3"/>
+      <path d="M-20,-26 L10,-46 L25,-22 Z" fill="#94a3b8" opacity="0.8"/>
+      <path d="M78,0 L114,-26 L102,0 L114,26 Z" fill="#94a3b8"/>
+      <path d="M-65,-16 C-55,0 -55,8 -65,16" fill="none" stroke="#334155" stroke-width="2.5"/>
+      <circle cx="-75" cy="-6" r="5" fill="#0f172a"/>
+      <circle cx="-74" cy="-7" r="1.8" fill="#fff"/>
+    </g>
+  <text x="200" y="206" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">RED SNAPPER</text>
+</svg>

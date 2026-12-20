@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061826"/>
+      <stop offset="100%" stop-color="#0a2e38"/>
+    </linearGradient>
+    <linearGradient id="kasavu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="backwater" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="url(#kasavu)" stroke-width="2.5" opacity="0.8"/>
+  <!-- Coconut palm silhouette -->
+  <path d="M36 68 Q40 46 52 34" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M52 34 Q38 28 28 36 M52 34 Q46 20 56 18 M52 34 Q66 24 72 34 M52 34 Q62 36 66 46" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Traditional Kerala vallam boat curve -->
+  <path d="M26 80 Q64 94 102 76 Q88 86 64 86 Q40 86 26 80 Z" fill="url(#kasavu)"/>
+  <!-- Backwater ripples -->
+  <path d="M22 92 Q44 86 64 92 T106 90" fill="none" stroke="url(#backwater)" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Karimeen fish -->
+  <path d="M54 58 C66 44, 86 44, 96 58 C86 70, 66 70, 54 58 Z" fill="url(#kasavu)"/>
+  <path d="M94 58 L106 49 L102 58 L106 67 Z" fill="#2dd4bf"/>
+  <circle cx="64" cy="56" r="2.6" fill="#061826"/>
+</svg>
