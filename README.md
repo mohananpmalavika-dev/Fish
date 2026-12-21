@@ -12,6 +12,8 @@ A complete, zero-cost fish stall management & WhatsApp ordering software with **
 2. **Free QR-Scan WhatsApp Bot**
    - Connect your WhatsApp number via **Linked Devices → Scan QR Code** (powered by `@whiskeysockets/baileys`, no paid API required).
    - Customers message `menu` / `fish` / `മീൻ` → Bot replies with today's fresh fish & rates.
+   - Fish menus use photo **link-preview order cards**. Tap the card or its URL to open that fish directly, choose **Weight / അളവ്** or **Amount / ₹ തുക**, select a cut, then send the order on WhatsApp. Preview rendering depends on the WhatsApp client; the explicit link is always included.
+   - **Public Web Order URL** must be the shop's reachable website URL (for example `https://your-shop.example/order`). Both the homepage and `/order` URL work, and fish links preserve the selected language. Attached-photo fallbacks still include the order URL.
    - Customers reply with items & quantity (e.g., `1 1kg, 4 500g` or `Ayila 1.5kg curry cut` or `മത്തി അര കിലോ`).
    - Customers share their **WhatsApp Location 📍** pin → Bot confirms the order and saves the Google Maps link in your dashboard!
 

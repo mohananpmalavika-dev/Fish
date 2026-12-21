@@ -16,6 +16,7 @@ const {
   transcribeAndInterpretVoice
 } = require('../src/voice');
 const { startServer } = require('../src/server');
+const testFishOrderCards = require('./fishOrderCard.test');
 
 async function runTests() {
   console.log('1. Testing database seed & fish CRUD...');
@@ -70,6 +71,7 @@ async function runTests() {
   const cardCap = formatSingleFishCardCaption(fishList[0], { public_order_url: 'https://example.com' }, 'bilingual');
   assert.ok(cardCap.includes('?fish=1'));
   assert.ok(cardCap.includes('₹200'));
+  await testFishOrderCards(fishList[0]);
 
   console.log('3. Testing WhatsApp bot conversation flow, AI advisor & UPI QR...');
   db.updateSettings({ upi_id: 'freshcatch@okaxis', upi_payee_name: 'FreshCatch Harbour' });
@@ -152,6 +154,10 @@ async function runTests() {
 
     const htmlOrder = await fetch(`${baseUrl}/order`).then((r) => r.text());
     assert.ok(htmlOrder.includes('Share GPS'));
+    const fishPage = await fetch(`${baseUrl}/order?fish=1&lang=ml`).then(r => r.text());
+    assert.ok(fishPage.includes('property="og:image"'));
+    assert.ok(fishPage.includes('/images/fish/mathi.jpg'));
+    assert.ok(fishPage.includes('lang=ml'));
 
     const htmlAdmin = await fetch(`${baseUrl}/admin`).then((r) => r.text());
     assert.ok(htmlAdmin.includes('Customer Storefront'));

@@ -224,7 +224,7 @@
 
           <div style="margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
-              <label style="margin:0;">Pick Fish to Send as Individual Photo Cards (<span id="selectedFishCount">0</span> selected)</label>
+              <label style="margin:0;">Pick Fish to Send as Clickable Order Cards (<span id="selectedFishCount">0</span> selected)</label>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline btn-sm" id="pickTop5Btn">Top 5</button>
                 <button type="button" class="btn btn-outline btn-sm" id="pickAllFishBtn">Select All</button>
@@ -344,6 +344,7 @@
           <div>
             <label>Public Web Order URL (put your Cloudflare/ngrok/domain URL here)</label>
             <input id="sOrderUrl" placeholder="http://localhost:3000/order" />
+            <small style="display:block; margin-top:6px; color:var(--muted);">Use your live HTTPS site URL so customers can tap a fish card and choose weight or ₹ amount. localhost only works on this computer.</small>
           </div>
           <div>
             <label>Default Bot Language</label>

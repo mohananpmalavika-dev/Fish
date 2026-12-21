@@ -12,7 +12,7 @@ const {
 
 const { handleIncomingPayload } = require('./botLogic');
 const { generateUpiQrBuffer } = require('./payment');
-const { formatSingleFishCardCaption } = require('./formatter');
+const { createFishOrderMessage } = require('./fishOrderCard');
 const { transcribeAndInterpretVoice } = require('./voice');
 const db = require('./db');
 
@@ -509,9 +509,10 @@ async function sendFishCardsToTarget(jidOrPhone, fishItems, settings, lang = 'bi
   let resolvedTarget = jidOrPhone;
   for (let i = 0; i < items.length; i++) {
     const fish = items[i];
-    const caption = formatSingleFishCardCaption(fish, settings, lang);
     const imgBuf = readFishImageBuffer(fish.image_url);
-    const content = imgBuf ? { image: imgBuf, caption } : { text: caption };
+    const content = await createFishOrderMessage({
+      fish, settings, lang, imageBuffer: imgBuf, upload: state.sock.waUploadToServer
+    });
 
     if (quotedMsg && typeof resolvedTarget === 'string' && resolvedTarget.includes('@')) {
       await state.sock.sendMessage(resolvedTarget, content, i === 0 ? { quoted: quotedMsg } : undefined);
@@ -527,7 +528,9 @@ async function sendFishCardsToTarget(jidOrPhone, fishItems, settings, lang = 'bi
 
   const baseUrl = String(settings.public_order_url || '').replace(/\/+$/, '');
   const footerLines = [
-    `✅ *How to Order:* Reply with Fish # + Weight or ₹ Amount`,
+    `🛒 *Easy order:* Open a fish's photo/link card, choose weight or ₹ amount, then send your order on WhatsApp.`,
+    `മീനിന്റെ കാർഡ് / ലിങ്ക് തുറന്ന് അളവോ ₹ തുകയോ തിരഞ്ഞെടുത്ത് ഓർഡർ ചെയ്യാം.`,
+    `Or reply with Fish # + Weight or ₹ Amount:`,
     `Ex: \`1 500g\`, \`2 1kg curry cut\`, or \`1 ₹200\``,
     `Then share your *WhatsApp Location 📍* pin!`,
     baseUrl ? `\n🌐 *Full Visual Menu (All Fish):* ${baseUrl}` : ''

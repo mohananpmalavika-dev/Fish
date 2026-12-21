@@ -7,7 +7,7 @@ const { MASTER_FISH_CATALOG } = require('./fishCatalog');
 const { handleIncomingPayload } = require('./botLogic');
 const { generateUpiQrDataUrl, buildPaymentDetails } = require('./payment');
 const { generateRateCardPng } = require('./rateCard');
-const { formatPriceListMessage, formatStatusUpdateMessage } = require('./formatter');
+const { formatPriceListMessage, formatStatusUpdateMessage, buildFishOrderUrl, getFishDisplayName } = require('./formatter');
 const { transcribeAndInterpretVoice, isLocalVoiceEngineAvailable } = require('./voice');
 
 const app = express();
@@ -29,13 +29,41 @@ app.use(
 );
 app.use('/uploads', express.static(UPLOAD_DIR));
 
-app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'public', 'order.html'));
-});
+function sendStorefront(req, res) {
+  const templatePath = path.join(__dirname, '..', 'public', 'order.html');
+  const fishCode = typeof req.query.fish === 'string' ? req.query.fish : '';
+  const fish = fishCode ? db.listFish().find(f => String(f.code) === fishCode) : null;
+  if (!fish) return res.sendFile(templatePath);
 
-app.get('/order', (_req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'public', 'order.html'));
-});
+  const settings = db.getSettings();
+  const lang = ['en', 'ml', 'manglish', 'bilingual'].includes(req.query.lang) ? req.query.lang : 'bilingual';
+  const orderUrl = buildFishOrderUrl(fish, settings, lang);
+  const escapeMeta = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+  const title = `${getFishDisplayName(fish, lang)} · ₹${fish.price_per_kg}/kg | ${settings.stall_name || 'FreshCatch'}`;
+  const description = fish.is_available
+    ? 'Choose your weight or ₹ amount, select your cut, and order this fresh fish on WhatsApp.'
+    : 'This fish is currently unavailable. Browse today’s available catch.';
+  let imageUrl = '';
+  if (orderUrl) {
+    try {
+      const image = new URL(fish.image_url || '/images/hero-catch.jpg', orderUrl);
+      if (['http:', 'https:'].includes(image.protocol)) imageUrl = image.href;
+    } catch {}
+  }
+  const metadata = [
+    ['og:type', 'website'], ['og:title', title], ['og:description', description],
+    ['og:url', orderUrl], ['og:image', imageUrl], ['og:image:alt', getFishDisplayName(fish, lang)]
+  ].filter(([,value]) => value).map(([property,value]) => `<meta property="${property}" content="${escapeMeta(value)}" />`).join('\n');
+  const html = fs.readFileSync(templatePath, 'utf8')
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeMeta(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/, () => `<meta name="description" content="${escapeMeta(description)}" />`)
+    .replace('</head>', () => `${metadata}\n</head>`);
+  res.setHeader('Cache-Control', 'no-store');
+  return res.type('html').send(html);
+}
+
+app.get('/', sendStorefront);
+app.get('/order', sendStorefront);
 
 app.get('/admin', (_req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));

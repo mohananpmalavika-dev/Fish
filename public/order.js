@@ -243,7 +243,10 @@ function whatsappUrl(message) {
 }
 
 function openWhatsAppBooking(items) {
-  const lines = items.map((i) => `• ${i.name_manglish || i.name_en} (${i.name_ml || i.name_en}) — ${i.qty_kg} kg, ${i.cut_type.replace(/_/g, ' ')} — ₹${i.line_total}`);
+  const lines = items.map((i) => {
+    const selection = i.requested_amount > 0 ? `₹${i.requested_amount} (approx. ${i.qty_kg} kg)` : `${i.qty_kg} kg`;
+    return `• ${i.name_manglish || i.name_en} (${i.name_ml || i.name_en}) — ${selection} ${i.cut_type.replace(/_/g, ' ')}`;
+  });
   const total = Math.round(items.reduce((sum, i) => sum + i.line_total, 0) * 100) / 100;
   const message = [`Hi ${orderState.settings.stall_name || 'FreshCatch'}! I'd like to book:`, '', ...lines, '', `Estimated total: ₹${total} (including selected cleaning).`, 'Please confirm availability, final weight, price and delivery. I will share my address here.'].join('\n');
   const url = whatsappUrl(message);
@@ -837,6 +840,30 @@ document.getElementById('chatGpsBtn').addEventListener('click', () => {
 // ================= QUICK FISH ORDER MODAL (PHOTO CLICK / ?fish= LINK) =================
 let activeQuickFish = null;
 let modalReturnFocus = null;
+let quickOrderMode = 'weight';
+
+function setQuickOrderMode(mode) {
+  quickOrderMode = mode;
+  const byAmount = mode === 'amount';
+  document.getElementById('qmWeightFields').classList.toggle('hidden', byAmount);
+  document.getElementById('qmAmountFields').classList.toggle('hidden', !byAmount);
+  document.getElementById('qmWeightModeBtn').setAttribute('aria-pressed', String(!byAmount));
+  document.getElementById('qmAmountModeBtn').setAttribute('aria-pressed', String(byAmount));
+  if (byAmount && !Number(document.getElementById('qmAmount').value)) {
+    document.getElementById('qmAmount').value = Number(document.getElementById('qmTotal').textContent) || 200;
+  }
+  if (!byAmount) document.getElementById('qmAmount').value = '';
+  updateQuickModalTotals(mode);
+}
+
+document.getElementById('qmWeightModeBtn').addEventListener('click', () => setQuickOrderMode('weight'));
+document.getElementById('qmAmountModeBtn').addEventListener('click', () => setQuickOrderMode('amount'));
+document.querySelectorAll('#qmBudgetChips [data-budget]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('qmAmount').value = btn.dataset.budget;
+    updateQuickModalTotals('amount');
+  });
+});
 
 function closeQuickFishModal() {
   document.getElementById('quickFishModal').classList.add('hidden');
@@ -875,6 +902,11 @@ function updateQuickModalTotals(source = 'weight') {
 
   document.getElementById('qmSummaryWeight').textContent = qtyKg > 0 ? `${qtyKg} kg · ${cut.replace(/_/g, ' ')}` : '0 kg';
   document.getElementById('qmTotal').textContent = total;
+  document.querySelectorAll('#qmBudgetChips [data-budget]').forEach(btn => {
+    const selected = source === 'amount' && Number(btn.dataset.budget) === total;
+    btn.classList.toggle('selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  });
   const valid = Number.isFinite(qtyKg) && qtyKg >= 0.05 && Number.isFinite(total) && total > 0;
   document.getElementById('qmAddBasketBtn').disabled = !valid;
   document.getElementById('qmOrderWaBtn').disabled = !valid;
@@ -911,6 +943,7 @@ window.openQuickFishModal = function (fishId) {
   });
 
   updateQuickModalTotals(existing?.requested_amount ? 'amount' : 'weight');
+  setQuickOrderMode(existing?.requested_amount ? 'amount' : 'weight');
   document.getElementById('quickFishModal').classList.remove('hidden');
   document.querySelector('.qm-card').scrollTop = 0;
   document.body.classList.add('modal-open');
@@ -954,8 +987,7 @@ document.getElementById('qmAmount').addEventListener('input', () => {
 });
 
 document.getElementById('qmCut').addEventListener('change', () => {
-  const amtVal = Number(document.getElementById('qmAmount').value || 0);
-  updateQuickModalTotals(amtVal > 0 ? 'amount' : 'weight');
+  updateQuickModalTotals(quickOrderMode);
 });
 
 document.getElementById('qmAddBasketBtn').addEventListener('click', () => {
@@ -986,7 +1018,7 @@ document.getElementById('qmOrderWaBtn').addEventListener('click', () => {
   const cut = activeQuickFish.cleaning_available ? document.getElementById('qmCut').value : 'whole';
   const fee = cut === 'whole' ? 0 : Number(activeQuickFish.cleaning_fee_per_kg || 0);
   const total = amount > 0 ? amount : Math.round((Number(activeQuickFish.price_per_kg) + fee) * qty * 100) / 100;
-  openWhatsAppBooking([{...activeQuickFish, qty_kg:qty, cut_type:cut, line_total:total}]);
+  openWhatsAppBooking([{...activeQuickFish, qty_kg:qty, cut_type:cut, line_total:total, requested_amount:quickOrderMode === 'amount' ? amount : null}]);
 });
 
 async function initOrderPage() {
@@ -1032,13 +1064,21 @@ async function initOrderPage() {
 
   const urlParams = new URLSearchParams(window.location.search);
   orderState.focusedFishCode = urlParams.get('fish') || '';
+  const requestedLang = urlParams.get('lang');
+  if (['bilingual', 'en', 'ml', 'manglish'].includes(requestedLang)) {
+    orderState.lang = requestedLang;
+    document.getElementById('langSelect').value = requestedLang;
+  }
 
   applyLanguageTexts();
 
   if (orderState.focusedFishCode) {
     const matched = orderState.fish.find((f) => String(f.code) === String(orderState.focusedFishCode));
     if (matched) {
-      setTimeout(() => openQuickFishModal(matched.id), 250);
+      openQuickFishModal(matched.id);
+    } else {
+      showToast('This fish is currently unavailable. Please choose from today’s catch.');
+      document.getElementById('catchCatalog').scrollIntoView({behavior:'smooth'});
     }
   }
 }

@@ -162,6 +162,11 @@ body { background: var(--canvas); }
 .qm-body #qmName,.qm-body #qmPrice { color: var(--brand-dark)!important; }
 .w-btn.selected { background: var(--brand); border-color: var(--brand); }
 .custom-box { background: #fcf5ee; border-color: #eee0d5; }
+.quick-order-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-bottom: 16px; border-radius: 10px; background: #f6eee8; }
+.quick-order-modes button { min-height: 44px; padding: 9px; border: 0; border-radius: 7px; background: transparent; color: var(--ink-secondary); font-size: .875rem; font-weight: 700; }
+.quick-order-modes button[aria-pressed="true"] { background: var(--brand); color: #fff; box-shadow: 0 2px 6px #64202b20; }
+.quick-custom-weight { margin-top: 12px; }
+.budget-row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-top: 12px; }
 .modal-actions .btn-primary { background: #fff; border-color: #d9c2b5; color: var(--brand-dark); }
 
 @media (min-width: 1600px) {

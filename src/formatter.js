@@ -379,6 +379,19 @@ function formatStatusUpdateMessage(order, lang = 'bilingual') {
   ].join('\n');
 }
 
+function buildFishOrderUrl(fish, settings = {}, lang = 'bilingual') {
+  try {
+    const url = new URL(String(settings.public_order_url || '').trim());
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return '';
+    url.searchParams.set('fish', String(fish.code));
+    url.searchParams.set('lang', ['bilingual', 'en', 'ml', 'manglish'].includes(lang) ? lang : 'bilingual');
+    url.hash = '';
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
 function formatSingleFishCardCaption(fish, settings = {}, lang = 'bilingual') {
   const label = getFishDisplayName(fish, lang);
   const cleanNote = fish.cleaning_available
@@ -386,25 +399,30 @@ function formatSingleFishCardCaption(fish, settings = {}, lang = 'bilingual') {
       ? `+₹${fish.cleaning_fee_per_kg}/kg clean`
       : 'Free clean'
     : 'Whole';
-  const baseUrl = String(settings.public_order_url || '').replace(/\/+$/, '');
-  const itemLink = baseUrl ? `${baseUrl}/?fish=${encodeURIComponent(fish.code)}` : '';
+  const itemLink = buildFishOrderUrl(fish, settings, lang);
+  const copy = {
+    en: ['Choose weight or ₹ amount & order', 'Open this fish’s order page', 'Or reply'],
+    ml: ['അളവോ ₹ തുകയോ തിരഞ്ഞെടുത്ത് ഓർഡർ ചെയ്യാം', 'ഈ മീൻ ഓർഡർ ചെയ്യാൻ ലിങ്ക് തുറക്കുക', 'അല്ലെങ്കിൽ റിപ്ലൈ ചെയ്യാം'],
+    manglish: ['Weight allenkil ₹ amount select cheythu order cheyyam', 'Ee fish order cheyyan link thurakku', 'Allenkil reply cheyyu'],
+    bilingual: ['Choose weight / ₹ · അളവോ തുകയോ തിരഞ്ഞെടുക്കാം', 'Open this fish’s order page · ഓർഡർ ചെയ്യാം', 'Or reply / അല്ലെങ്കിൽ റിപ്ലൈ']
+  }[lang] || ['Choose weight or ₹ amount & order', 'Open this fish’s order page', 'Or reply'];
 
   const lines = [
     `🐟 *${fish.code}. ${label}*`,
     `💰 *₹${fish.price_per_kg}/kg* _(${cleanNote})_`,
-    fish.tag ? `✨ ${fish.tag}` : '',
-    '',
-    `🛒 *Order:* Reply \`${fish.code} 500g\` or \`${fish.code} ₹200\``
+    fish.tag ? `✨ ${fish.tag}` : ''
   ].filter((x) => x !== '');
 
   if (itemLink) {
-    lines.push(`🌐 *Select Weight / ₹:* ${itemLink}`);
+    lines.push('', `🛒 *${copy[0]}*`, `${copy[1]}:`, itemLink);
   }
+  lines.push('', `${copy[2]}: \`${fish.code} 500g\` / \`${fish.code} ₹200\``);
   return lines.join('\n');
 }
 
 module.exports = {
   getFishDisplayName,
+  buildFishOrderUrl,
   formatCutLabel,
   formatPriceListMessage,
   formatSingleFishCardCaption,

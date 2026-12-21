@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const { buildFishOrderUrl, parseOrderItemsText } = require('../src/formatter');
 
 (async () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'freshcatch-ui-'));
@@ -49,11 +50,12 @@ const { spawn } = require('node:child_process');
     let drafts = await page.evaluate(() => window.waDrafts);
     assert.equal(drafts.length, 1);
     assert(drafts[0].startsWith('https://wa.me/919876543210?text='));
-    assert(decodeURIComponent(drafts[0]).includes('0.5 kg, curry cut'));
+    assert(decodeURIComponent(drafts[0]).includes('0.5 kg curry cut'));
     assert(decodeURIComponent(drafts[0]).includes(`₹${halfTotal}`));
     // No personal details or GPS are required to prepare a WhatsApp draft.
     assert.equal(await page.locator('#quickFishModal input[type="tel"]').count(), 0);
-    await page.locator('#qmAmount').fill('200');
+    await page.locator('#qmAmountModeBtn').click();
+    await page.locator('#qmBudgetChips [data-budget="200"]').click();
     assert.equal(await page.locator('#qmTotal').innerText(), '200');
     await page.locator('#qmAddBasketBtn').click();
     assert(await page.locator('#stickyBar').isVisible());
@@ -115,13 +117,52 @@ const { spawn } = require('node:child_process');
         await page.keyboard.press('Escape');
       }
     }
+    // WhatsApp photo cards use a per-fish URL, including fish beyond the first grid page.
+    const linkedFish = catalogue[18];
+    const cardUrl = buildFishOrderUrl(linkedFish,{public_order_url:'http://127.0.0.1:3107/order?ref=whatsapp'},'ml');
+    await page.setViewportSize({width:390,height:900});
+    await page.goto(cardUrl);
+    await page.waitForSelector('#quickFishModal:not(.hidden)');
+    assert.equal(await page.locator('#qmName').innerText(),linkedFish.name_ml);
+    assert.equal(await page.locator('#qmImg').getAttribute('src'),linkedFish.image_url);
+    assert.equal(await page.locator('#langSelect').inputValue(),'ml');
+    await page.locator('#qmAmountModeBtn').click();
+    await page.locator('#qmBudgetChips [data-budget="300"]').click();
+    assert.equal(await page.locator('#qmTotal').innerText(),'300');
+    await page.screenshot({path:'data/whatsapp-fish-amount-order.png'});
+    await page.locator('#qmOrderWaBtn').click();
+    const amountDraft = decodeURIComponent(await page.evaluate(()=>window.waDrafts.at(-1)));
+    assert(amountDraft.includes(linkedFish.name_ml));
+    assert(amountDraft.includes('Estimated total: ₹300'));
+    const amountItems = parseOrderItemsText(new URL(await page.evaluate(()=>window.waDrafts.at(-1))).searchParams.get('text'),catalogue);
+    assert.equal(amountItems.length,1);
+    assert.equal(amountItems[0].fish_id,linkedFish.id);
+    assert.equal(amountItems[0].requested_amount,300);
+    await page.locator('#qmWeightModeBtn').click();
+    await page.locator('#qmChips [data-w="0.5"]').click();
+    await page.screenshot({path:'data/whatsapp-fish-weight-order.png'});
+    await page.locator('#qmOrderWaBtn').click();
+    const weightDraft = decodeURIComponent(await page.evaluate(()=>window.waDrafts.at(-1)));
+    assert(weightDraft.includes('0.5 kg'));
+    assert(!weightDraft.includes('Estimated total: ₹300'));
+    const weightItems = parseOrderItemsText(new URL(await page.evaluate(()=>window.waDrafts.at(-1))).searchParams.get('text'),catalogue);
+    assert.equal(weightItems.length,1);
+    assert.equal(weightItems[0].fish_id,linkedFish.id);
+    assert.equal(weightItems[0].qty_kg,0.5);
+    assert.equal(weightItems[0].requested_amount,null);
+    await page.locator('#qmWeight').fill('');
+    assert(await page.locator('#qmOrderWaBtn').isDisabled());
+    await page.goto('http://127.0.0.1:3107/order?fish=missing');
+    await page.waitForSelector('.catch-card');
+    assert(await page.locator('#quickFishModal').isHidden());
+    assert((await page.locator('#toast').innerText()).includes('currently unavailable'));
     // Catalog failure provides a visible recovery option.
     await page.route('**/api/fish?available=1', route => route.fulfill({status:503,body:'{}'}));
     await page.reload();
     await page.waitForSelector('.catalog-empty');
     assert(await page.getByRole('button',{name:'Try again',exact:true}).isVisible());
     assert.deepEqual(errors, []);
-    console.log('PASS: WhatsApp single/basket drafts, budget and weight, cut, search, category filters, live starting price, hero image, language, remove, website checkout, loading failure, responsive widths 320–1440px.');
+    console.log('PASS: WhatsApp photo-card deep links, correct fish/language, amount and weight modes, WhatsApp drafts, cuts, filters, website checkout, unavailable fish, loading failure, responsive widths 320–1440px.');
   } finally {
     if(browser) await browser.close();
     server.kill();
